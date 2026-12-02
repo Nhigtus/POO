@@ -4,6 +4,8 @@
  */
 package GUI;
 import controlador.Controlador_Usuario;
+import controlador.ValidacionException;
+import controlador.Validaciones;
 import java.util.ArrayList;
 import javax.swing.*;
 import modelo.Usuario;
@@ -20,7 +22,12 @@ public class Frm_Login extends javax.swing.JFrame {
      * Constructor
      */
     public Frm_Login() {
+        
         initComponents();
+        setLocationRelativeTo(null);
+        if (Controlador_Usuario.arregloUsuarios.isEmpty()) {
+            new Vista_Usuarios();   // carga los usuarios por defecto
+        }
     }
 
     /**
@@ -39,7 +46,7 @@ public class Frm_Login extends javax.swing.JFrame {
         Contraseña = new javax.swing.JLabel();
         textCorreo = new javax.swing.JTextField();
         jLabel1 = new javax.swing.JLabel();
-        textContraseña = new javax.swing.JTextField();
+        textContraseña = new javax.swing.JPasswordField();
         jButton1 = new javax.swing.JButton();
         jButton2 = new javax.swing.JButton();
 
@@ -89,6 +96,7 @@ public class Frm_Login extends javax.swing.JFrame {
         );
 
         jButton1.setText("Ingresar");
+        jButton1.addActionListener(this::jButton1ActionPerformed);
 
         jButton2.setText("Salir");
         jButton2.addActionListener(this::jButton2ActionPerformed);
@@ -152,8 +160,38 @@ public class Frm_Login extends javax.swing.JFrame {
     }//GEN-LAST:event_textCorreoActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        // TODO add your handling code here:
+        System.exit(0);
     }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        //========
+        String correo = textCorreo.getText().trim();
+        String clave  = new String(textContraseña.getPassword());   // JPasswordField se lee con getPassword()
+
+        try {
+            Validaciones.validarCorreo(correo);
+            if (clave.isEmpty()) throw new ValidacionException("Digite la contraseña.");
+        } catch (ValidacionException e) {
+            JOptionPane.showMessageDialog(this, e.getMessage(), "Dato inválido", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        for (Usuario u : Controlador_Usuario.arregloUsuarios) {
+            if (u.getCorreo().equalsIgnoreCase(correo) && u.getContraseña().equals(clave)) {
+                Sesion.idUsuario = u.getId();
+                Sesion.nombre = u.getNombre() + " " + u.getApellido();
+                Sesion.rol = Sesion.rolDeCargo(u.getCargo());
+
+                JOptionPane.showMessageDialog(this, "Bienvenido " + Sesion.nombre + " (" + Sesion.rol + ")");
+                new Frm_Menu().setVisible(true);
+                dispose();          // cierra el login
+                return;
+            }
+        }
+        JOptionPane.showMessageDialog(this, "Correo o contraseña incorrectos.", "Error", JOptionPane.ERROR_MESSAGE);
+        textContraseña.setText("");
+        //========
+    }//GEN-LAST:event_jButton1ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -189,7 +227,7 @@ public class Frm_Login extends javax.swing.JFrame {
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JTextField textContraseña;
+    private javax.swing.JPasswordField textContraseña;
     private javax.swing.JTextField textCorreo;
     // End of variables declaration//GEN-END:variables
 }

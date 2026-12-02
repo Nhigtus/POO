@@ -16,7 +16,10 @@ public class Frm_Menu extends javax.swing.JFrame {
     public Frm_Menu() {
         initComponents();
         setLocationRelativeTo(null);   // centra la ventana
-        aplicarRolAlMenu();            // estado inicial según el rol elegido
+        //========
+        setTitle("Usuario: " + Sesion.nombre + "  |  Rol: " + Sesion.rol);   // quién inició sesión
+        //========
+        aplicarRolAlMenu();            // habilita/deshabilita según el rol de la sesión
     }
 
     
@@ -26,8 +29,6 @@ public class Frm_Menu extends javax.swing.JFrame {
 
         Panel = new javax.swing.JPanel();
         Titulo = new javax.swing.JLabel();
-        comboRol = new javax.swing.JComboBox<>();
-        ROL = new javax.swing.JLabel();
         btnAdministrarProductos = new javax.swing.JButton();
         btnAdministrarAlmacenes = new javax.swing.JButton();
         btnAdministrarUbicaciones = new javax.swing.JButton();
@@ -42,11 +43,6 @@ public class Frm_Menu extends javax.swing.JFrame {
 
         Titulo.setFont(new java.awt.Font("sansserif", 0, 24)); // NOI18N
         Titulo.setText("MENU PRINCIPAL");
-
-        comboRol.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Gerente", "Operario", "Administrador" }));
-        comboRol.addActionListener(this::comboRolActionPerformed);
-
-        ROL.setText("Elija un Rol");
 
         btnAdministrarProductos.setText("Administrar Productos");
         btnAdministrarProductos.addActionListener(this::btnAdministrarProductosActionPerformed);
@@ -73,14 +69,6 @@ public class Frm_Menu extends javax.swing.JFrame {
             .addGroup(PanelLayout.createSequentialGroup()
                 .addGroup(PanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(PanelLayout.createSequentialGroup()
-                        .addGap(171, 171, 171)
-                        .addComponent(Titulo))
-                    .addGroup(PanelLayout.createSequentialGroup()
-                        .addGap(139, 139, 139)
-                        .addComponent(ROL)
-                        .addGap(144, 144, 144)
-                        .addComponent(comboRol, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(PanelLayout.createSequentialGroup()
                         .addGap(222, 222, 222)
                         .addComponent(btnAdministrarProductos, javax.swing.GroupLayout.PREFERRED_SIZE, 175, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(PanelLayout.createSequentialGroup()
@@ -97,19 +85,18 @@ public class Frm_Menu extends javax.swing.JFrame {
                         .addComponent(btnAdministrarUsuarios, javax.swing.GroupLayout.PREFERRED_SIZE, 175, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(PanelLayout.createSequentialGroup()
                         .addGap(222, 222, 222)
-                        .addComponent(btnSalir, javax.swing.GroupLayout.PREFERRED_SIZE, 175, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(164, Short.MAX_VALUE))
+                        .addComponent(btnSalir, javax.swing.GroupLayout.PREFERRED_SIZE, 175, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(PanelLayout.createSequentialGroup()
+                        .addGap(208, 208, 208)
+                        .addComponent(Titulo)))
+                .addContainerGap(226, Short.MAX_VALUE))
         );
         PanelLayout.setVerticalGroup(
             PanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(PanelLayout.createSequentialGroup()
-                .addGap(19, 19, 19)
+                .addGap(38, 38, 38)
                 .addComponent(Titulo)
-                .addGap(18, 18, 18)
-                .addGroup(PanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(comboRol, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(ROL))
-                .addGap(18, 18, 18)
+                .addGap(35, 35, 35)
                 .addComponent(btnAdministrarProductos, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(btnAdministrarAlmacenes, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -138,15 +125,11 @@ public class Frm_Menu extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addGap(21, 21, 21)
                 .addComponent(Panel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(52, Short.MAX_VALUE))
+                .addContainerGap(58, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-
-    private void comboRolActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_comboRolActionPerformed
-        aplicarRolAlMenu();
-    }//GEN-LAST:event_comboRolActionPerformed
 
     private void btnAdministrarProductosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAdministrarProductosActionPerformed
         abrir(new Frm_Productos());
@@ -169,7 +152,9 @@ public class Frm_Menu extends javax.swing.JFrame {
     }//GEN-LAST:event_btnAdministrarUsuariosActionPerformed
 
     private void btnSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalirActionPerformed
-        System.exit(0);
+        Sesion.limpiar();
+    new Frm_Login().setVisible(true);
+    dispose();
     }//GEN-LAST:event_btnSalirActionPerformed
 
     /**
@@ -199,7 +184,6 @@ public class Frm_Menu extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel Panel;
-    private javax.swing.JLabel ROL;
     private javax.swing.JLabel Titulo;
     private javax.swing.JButton btnAdministrarAlmacenes;
     private javax.swing.JButton btnAdministrarMovimientos;
@@ -207,11 +191,10 @@ public class Frm_Menu extends javax.swing.JFrame {
     private javax.swing.JButton btnAdministrarUbicaciones;
     private javax.swing.JButton btnAdministrarUsuarios;
     private javax.swing.JButton btnSalir;
-    private javax.swing.JComboBox<String> comboRol;
     // End of variables declaration//GEN-END:variables
 // Devuelve el rol elegido en el combo
 private String rolActual() {
-    return String.valueOf(comboRol.getSelectedItem());
+    return Sesion.rol;
 }
 
 // Solo el administrador puede entrar a Usuarios

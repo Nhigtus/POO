@@ -2,8 +2,11 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
+    
 package GUI;
 import controlador.Controlador_Usuario;
+import controlador.ValidacionException;
+import controlador.Validaciones;
 import modelo.Usuario;
 import vista.Vista_Usuarios;
 import javax.swing.JOptionPane; 
@@ -53,7 +56,6 @@ public class Frm_Usuarios extends javax.swing.JFrame {
         textID = new javax.swing.JTextField();
         textApellido = new javax.swing.JTextField();
         textCorreo = new javax.swing.JTextField();
-        textContraseña = new javax.swing.JTextField();
         textSalario = new javax.swing.JTextField();
         textAlmacenAsignado = new javax.swing.JTextField();
         Nombre = new javax.swing.JLabel();
@@ -68,6 +70,7 @@ public class Frm_Usuarios extends javax.swing.JFrame {
         comboCargo = new javax.swing.JComboBox<>();
         comboTurno = new javax.swing.JComboBox<>();
         textAdministrador = new javax.swing.JTextField();
+        textContraseña = new javax.swing.JPasswordField();
         panelOpciones = new javax.swing.JPanel();
         btnInsertar = new javax.swing.JButton();
         btnConsultarID = new javax.swing.JButton();
@@ -118,6 +121,9 @@ public class Frm_Usuarios extends javax.swing.JFrame {
 
         comboTurno.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Dia", "Noche" }));
 
+        textContraseña.setText("jPasswordField1");
+        textContraseña.addActionListener(this::textContraseñaActionPerformed);
+
         javax.swing.GroupLayout PanelDatosdeUsuariosLayout = new javax.swing.GroupLayout(PanelDatosdeUsuarios);
         PanelDatosdeUsuarios.setLayout(PanelDatosdeUsuariosLayout);
         PanelDatosdeUsuariosLayout.setHorizontalGroup(
@@ -132,13 +138,14 @@ public class Frm_Usuarios extends javax.swing.JFrame {
                     .addComponent(Salario)
                     .addComponent(AlmacenAsignado))
                 .addGap(33, 33, 33)
-                .addGroup(PanelDatosdeUsuariosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(textID, javax.swing.GroupLayout.DEFAULT_SIZE, 105, Short.MAX_VALUE)
-                    .addComponent(textApellido)
-                    .addComponent(textCorreo)
-                    .addComponent(textContraseña)
-                    .addComponent(textSalario, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(textAlmacenAsignado))
+                .addGroup(PanelDatosdeUsuariosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(PanelDatosdeUsuariosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                        .addComponent(textID, javax.swing.GroupLayout.DEFAULT_SIZE, 105, Short.MAX_VALUE)
+                        .addComponent(textApellido)
+                        .addComponent(textCorreo)
+                        .addComponent(textSalario, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(textAlmacenAsignado))
+                    .addComponent(textContraseña, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(46, 46, 46)
                 .addGroup(PanelDatosdeUsuariosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(Nombre)
@@ -161,34 +168,31 @@ public class Frm_Usuarios extends javax.swing.JFrame {
             PanelDatosdeUsuariosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, PanelDatosdeUsuariosLayout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(PanelDatosdeUsuariosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(PanelDatosdeUsuariosLayout.createSequentialGroup()
-                        .addGroup(PanelDatosdeUsuariosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(ID)
-                            .addComponent(textID, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(Nombre)
-                            .addComponent(textNombre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(18, 18, 18)
-                        .addGroup(PanelDatosdeUsuariosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(Apellido)
-                            .addComponent(textApellido, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(Telefono)
-                            .addComponent(textTelefono, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(18, 18, 18)
-                        .addGroup(PanelDatosdeUsuariosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(Correo)
-                            .addComponent(textCorreo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(Nivel)
-                            .addComponent(textNivel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(14, 14, 14)
-                        .addGroup(PanelDatosdeUsuariosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(Contraseña)
-                            .addGroup(PanelDatosdeUsuariosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                .addComponent(Cargo)
-                                .addComponent(comboCargo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addGap(3, 3, 3))
-                    .addComponent(textContraseña, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(PanelDatosdeUsuariosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(ID)
+                    .addComponent(textID, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(Nombre)
+                    .addComponent(textNombre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
+                .addGroup(PanelDatosdeUsuariosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(Apellido)
+                    .addComponent(textApellido, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(Telefono)
+                    .addComponent(textTelefono, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(PanelDatosdeUsuariosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(Correo)
+                    .addComponent(textCorreo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(Nivel)
+                    .addComponent(textNivel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(14, 14, 14)
+                .addGroup(PanelDatosdeUsuariosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(Contraseña)
+                    .addGroup(PanelDatosdeUsuariosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(Cargo)
+                        .addComponent(comboCargo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(textContraseña, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(21, 21, 21)
                 .addGroup(PanelDatosdeUsuariosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(Salario)
                     .addComponent(textSalario, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -428,6 +432,10 @@ public class Frm_Usuarios extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_comboCargoActionPerformed
 
+    private void textContraseñaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_textContraseñaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_textContraseñaActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -474,35 +482,48 @@ public class Frm_Usuarios extends javax.swing.JFrame {
     Table.clearSelection();
     }
     
+    //========
     private Usuario leerFormulario() {
-    int id = leerId();
-    if (id < 0) return null;
-    String nombre = textNombre.getText().trim();
-    String apellido = textApellido.getText().trim();
-    String correo = textCorreo.getText().trim();
-    String contraseña = textContraseña.getText().trim();
-    String almacen = textAlmacenAsignado.getText().trim();
-    String administrador = textAdministrador.getText().trim();
+        int id = leerId();
+        if (id < 0) return null;
+        String nombre = textNombre.getText().trim();
+        String apellido = textApellido.getText().trim();
+        String correo = textCorreo.getText().trim();
+        String contraseña = new String(textContraseña.getPassword());
+        String almacen = textAlmacenAsignado.getText().trim();
+        String administrador = textAdministrador.getText().trim();
 
-    if (nombre.isEmpty() || apellido.isEmpty() || textTelefono.getText().trim().isEmpty()
-            || correo.isEmpty() || textNivel.getText().trim().isEmpty() || contraseña.isEmpty()
-            || textSalario.getText().trim().isEmpty() || almacen.isEmpty() || administrador.isEmpty()) {
-        aviso("Complete el formulario por favor");
-        return null;
-    }
-    try {
-        int telefono = Integer.parseInt(textTelefono.getText().trim());
-        int nivel = Integer.parseInt(textNivel.getText().trim());
-        float salario = Float.parseFloat(textSalario.getText().trim());
-        String cargo = String.valueOf(comboCargo.getSelectedItem());
-        String turno = String.valueOf(comboTurno.getSelectedItem());
-        return new Usuario(id, nombre, apellido, telefono, correo, nivel, contraseña,
-                cargo, salario, turno, almacen, administrador);
-    } catch (NumberFormatException e) {
-        aviso("Teléfono, nivel y salario deben ser números.");
-        return null;
+        if (nombre.isEmpty() || apellido.isEmpty() || textTelefono.getText().trim().isEmpty()
+                || correo.isEmpty() || textNivel.getText().trim().isEmpty() || contraseña.isEmpty()
+                || textSalario.getText().trim().isEmpty() || almacen.isEmpty() || administrador.isEmpty()) {
+            aviso("Complete el formulario por favor");
+            return null;
+        }
+        try {
+            Validaciones.validarNombre(nombre);
+            Validaciones.validarNombre(apellido);
+            Validaciones.validarCorreo(correo);
+            Validaciones.validarPassword(contraseña);
+            Validaciones.validarEntero(textTelefono.getText(), "Teléfono");
+            Validaciones.validarEntero(textNivel.getText(), "Nivel");
+            Validaciones.validarDecimal(textSalario.getText(), "Salario");
+
+            int telefono = Integer.parseInt(textTelefono.getText().trim());
+            int nivel = Integer.parseInt(textNivel.getText().trim());
+            float salario = Float.parseFloat(textSalario.getText().trim().replace(',', '.'));
+            String cargo = String.valueOf(comboCargo.getSelectedItem());
+            String turno = String.valueOf(comboTurno.getSelectedItem());
+            return new Usuario(id, nombre, apellido, telefono, correo, nivel, contraseña,
+                    cargo, salario, turno, almacen, administrador);
+        } catch (ValidacionException e) {
+            aviso(e.getMessage());
+            return null;
+        } catch (NumberFormatException e) {
+            aviso("Teléfono demasiado largo o número inválido.");
+            return null;
         }
     }
+    //========
     
     private void aviso(String msg) {
     JOptionPane.showMessageDialog(this, msg, "Dato inválido", JOptionPane.WARNING_MESSAGE);
@@ -567,7 +588,7 @@ public class Frm_Usuarios extends javax.swing.JFrame {
     private javax.swing.JTextField textAdministrador;
     private javax.swing.JTextField textAlmacenAsignado;
     private javax.swing.JTextField textApellido;
-    private javax.swing.JTextField textContraseña;
+    private javax.swing.JPasswordField textContraseña;
     private javax.swing.JTextField textCorreo;
     private javax.swing.JTextField textID;
     private javax.swing.JTextField textNivel;
@@ -575,4 +596,5 @@ public class Frm_Usuarios extends javax.swing.JFrame {
     private javax.swing.JTextField textSalario;
     private javax.swing.JTextField textTelefono;
     // End of variables declaration//GEN-END:variables
+
 }

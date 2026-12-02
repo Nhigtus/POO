@@ -1,10 +1,10 @@
 package GUI;
 
 import controlador.Controlador_movimiento;
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
-import java.time.format.DateTimeParseException;
-import java.time.format.ResolverStyle;
+//========
+import controlador.ValidacionException;
+import controlador.Validaciones;
+//========
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import modelo.Movimiento_Logistico;
@@ -17,8 +17,6 @@ import vista.Vista_Movimiento_Logistico;
 public class Frm_Movimientos extends JFrame {
 
     private static boolean inicializado = false;   // datos por defecto una sola vez
-    private static final DateTimeFormatter FORMATO =
-            DateTimeFormatter.ofPattern("dd/MM/uuuu").withResolverStyle(ResolverStyle.STRICT);
 
     private final Controlador_movimiento cont = new Controlador_movimiento();
     private DefaultTableModel modeloTabla;
@@ -223,13 +221,15 @@ public class Frm_Movimientos extends JFrame {
             aviso("El ID debe ser un número entero positivo.");
             return null;
         }
+        //========
         String fecha = txtFecha.getText().trim();
         try {
-            LocalDate.parse(fecha, FORMATO);   // valida formato y que la fecha exista
-        } catch (DateTimeParseException e) {
-            aviso("La fecha debe tener el formato DD/MM/AAAA y ser una fecha real.");
+            Validaciones.validarFecha(fecha);   // regex DD/MM/AAAA + que la fecha exista
+        } catch (ValidacionException e) {
+            aviso(e.getMessage());
             return null;
         }
+        //========
         String producto = txtProducto.getText().trim();
         if (producto.isEmpty()) {
             aviso("Digite el producto involucrado.");
@@ -242,11 +242,15 @@ public class Frm_Movimientos extends JFrame {
             aviso("La cantidad debe ser un número entero mayor que 0.");
             return null;
         }
+        //========
         String operario = txtOperario.getText().trim();
-        if (operario.isEmpty()) {
-            aviso("Digite el operario responsable.");
+        try {
+            Validaciones.validarNombre(operario);   // mínimo 3 letras, espacios, sin especiales
+        } catch (ValidacionException e) {
+            aviso("Operario: " + e.getMessage());
             return null;
         }
+        //========
         return new Movimiento_Logistico(id, fecha, String.valueOf(cmbTipo.getSelectedItem()),
                 producto, cantidad, operario);
     }

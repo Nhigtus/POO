@@ -1,6 +1,8 @@
 package GUI;
 
 import controlador.Controlador_Productos;
+import controlador.ValidacionException;
+import controlador.Validaciones;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import modelo.Producto;
@@ -606,48 +608,50 @@ public class Frm_Productos extends javax.swing.JFrame {
         }
     }
     
+    //========
     // Lee y valida todo el formulario. Devuelve null si algo está mal
     private Producto leerFormulario() {
-    if (txtSku.getText().trim().isEmpty() || txtNombre.getText().trim().isEmpty()
-            || txtDescripcion.getText().trim().isEmpty()
-            || txtProveedor.getText().trim().isEmpty()) {
-        JOptionPane.showMessageDialog(this, "Complete todos los campos.",
-                "Campos vacíos", JOptionPane.WARNING_MESSAGE);
-        return null;
-    }
-    try {
-        int id = Integer.parseInt(txtId.getText().trim());
-        float precio = Float.parseFloat(txtPrecio.getText().trim().replace(',', '.'));
-        int stock = Integer.parseInt(txtStock.getText().trim());
+        if (txtSku.getText().trim().isEmpty() || txtNombre.getText().trim().isEmpty()
+                || txtDescripcion.getText().trim().isEmpty()
+                || txtProveedor.getText().trim().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Complete todos los campos.",
+                    "Campos vacíos", JOptionPane.WARNING_MESSAGE);
+            return null;
+        }
+        try {
+            Validaciones.validarSKU(txtSku.getText());
+            Validaciones.validarEntero(txtId.getText(), "ID");
+            Validaciones.validarDecimal(txtPrecio.getText(), "Precio");
+            Validaciones.validarEntero(txtStock.getText(), "Stock");
 
-        if (precio < 0 || stock < 0) {
-            JOptionPane.showMessageDialog(this, "Precio y stock no pueden ser negativos.",
+            int id = Integer.parseInt(txtId.getText().trim());
+            float precio = Float.parseFloat(txtPrecio.getText().trim().replace(',', '.'));
+            int stock = Integer.parseInt(txtStock.getText().trim());
+
+            String tipo = cmbTipo.getSelectedItem().toString();
+            if (tipo.equals("Perecedero")) {
+                String fecha = txtFechaCaducidad.getText().trim();
+                Validaciones.validarFecha(fecha);   // DD/MM/AAAA y fecha real
+                return new ProductoPerecedero(id, txtSku.getText().trim().toUpperCase(), txtNombre.getText().trim(),
+                        txtDescripcion.getText().trim(), precio, stock,
+                        txtProveedor.getText().trim(), tipo, fecha);
+            }
+
+            return new Producto(id, txtSku.getText().trim().toUpperCase(), txtNombre.getText().trim(),
+                    txtDescripcion.getText().trim(), precio, stock,
+                    txtProveedor.getText().trim(), tipo);
+
+        } catch (ValidacionException e) {
+            JOptionPane.showMessageDialog(this, e.getMessage(),
+                    "Dato inválido", JOptionPane.WARNING_MESSAGE);
+            return null;
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this,
+                    "ID y Stock deben ser enteros y Precio debe ser numérico.",
                     "Dato inválido", JOptionPane.WARNING_MESSAGE);
             return null;
         }
-
-        String tipo = cmbTipo.getSelectedItem().toString();
-        if (tipo.equals("Perecedero")) {
-            String fecha = txtFechaCaducidad.getText().trim();
-            if (fecha.isEmpty()) {
-                JOptionPane.showMessageDialog(this, "Digite la fecha de caducidad (DD/MM/AAAA).",
-                        "Campo vacío", JOptionPane.WARNING_MESSAGE);
-                return null;
-            }
-            return new ProductoPerecedero(id, txtSku.getText().trim(), txtNombre.getText().trim(),
-                    txtDescripcion.getText().trim(), precio, stock,
-                    txtProveedor.getText().trim(), tipo, fecha);
-        }
-        
-        return new Producto(id, txtSku.getText().trim(), txtNombre.getText().trim(),
-                txtDescripcion.getText().trim(), precio, stock,
-                txtProveedor.getText().trim(), tipo);
-
-    } catch (NumberFormatException e) {
-        JOptionPane.showMessageDialog(this,
-                "ID y Stock deben ser enteros y Precio debe ser numérico.",
-                "Dato inválido", JOptionPane.WARNING_MESSAGE);
-        return null;
     }
-}
+    //========
+
 }

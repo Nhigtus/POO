@@ -17,16 +17,18 @@ public class Vista_Productos {
     
     //Metodos
     public void insertarProductoDefecto() {
-        contProductos.insertar(new ProductoPerecedero(1, "BOC_Novela", "Bendicion Oficial Del Cielo", "Tapa Dura", 120000, 20, "Panini", "Perecedero", "31/12/2026")); //PRODUCTO QUE USA LA CLASE HIJA
-        contProductos.insertar(new Producto(8, "Manga_Jujutsu", "Jujutsu Kaisen Vol 1", "Tapa Blanda", 45000, 15, "Panini", "No Perecedero"));
-        contProductos.insertar(new Producto(4, "Comic_Batman", "Batman Year One", "Tapa Dura", 85000, 10, "ECC", "No Perecedero"));
-        contProductos.insertar(new ProductoPerecedero(11, "BOC_Novela", "Bendicion_Oficial_Del_Cielo", "Tapa Dura", 120000, 20, "Panini", "Perecedero", "30/06/2027"));// IGUAL
-        contProductos.insertar(new Producto(11, "BOC_Novela", "Bendicion_Oficial_Del_Cielo", "Tapa Dura", 120000, 20, "Panini", "Perecedero"));
-        contProductos.insertar(new Producto(40, "NVL_SAO", "Sword Art Online Vol 01", "Tapa Blanda", 65000, 8, "Planeta", "No Perecedero"));
-        contProductos.insertar(new Producto(5, "ANM_Figura", "Figura Nendoroid Luffy", "Coleccionable", 210000, 5, "Good Smile", "No Perecedero"));
-        contProductos.insertar(new Producto(6, "MNG_Chainsaw", "Chainsaw Man Vol 01", "Tapa Blanda", 48000, 12, "Ivrea", "No Perecedero"));
-        contProductos.insertar(new Producto(7, "CMC_Spider", "Spider-Man Blue", "Tapa Dura", 95000, 11, "Panini", "No Perecedero"));
-        contProductos.insertar(new Producto(18, "NVL_Omniscient", "Omniscient Reader Viewpoint", "Tapa Dura", 130000, 6, "Izanook", "No Perecedero"));
+        //========
+        contProductos.insertar(new ProductoPerecedero(1, "NOV-0001", "Bendicion Oficial Del Cielo", "Tapa Dura", 120000, 20, "Panini", "Perecedero", "31/12/2026")); //PRODUCTO QUE USA LA CLASE HIJA
+        contProductos.insertar(new Producto(8, "MAN-0008", "Jujutsu Kaisen Vol 1", "Tapa Blanda", 45000, 15, "Panini", "No Perecedero"));
+        contProductos.insertar(new Producto(4, "COM-0004", "Batman Year One", "Tapa Dura", 85000, 10, "ECC", "No Perecedero"));
+        contProductos.insertar(new ProductoPerecedero(11, "NOV-0011", "Bendicion_Oficial_Del_Cielo", "Tapa Dura", 120000, 20, "Panini", "Perecedero", "30/06/2027"));// IGUAL
+        contProductos.insertar(new Producto(11, "NOV-0011", "Bendicion_Oficial_Del_Cielo", "Tapa Dura", 120000, 20, "Panini", "Perecedero"));
+        contProductos.insertar(new Producto(40, "NOV-0040", "Sword Art Online Vol 01", "Tapa Blanda", 65000, 8, "Planeta", "No Perecedero"));
+        contProductos.insertar(new Producto(5, "FIG-0005", "Figura Nendoroid Luffy", "Coleccionable", 210000, 5, "Good Smile", "No Perecedero"));
+        contProductos.insertar(new Producto(6, "MAN-0006", "Chainsaw Man Vol 01", "Tapa Blanda", 48000, 12, "Ivrea", "No Perecedero"));
+        contProductos.insertar(new Producto(7, "COM-0007", "Spider-Man Blue", "Tapa Dura", 95000, 11, "Panini", "No Perecedero"));
+        contProductos.insertar(new Producto(18, "NOV-0018", "Omniscient Reader Viewpoint", "Tapa Dura", 130000, 6, "Izanook", "No Perecedero"));
+        //========
     }//Fin de insertar 10 productos defecto
 
     public void consultarUnProducto(){

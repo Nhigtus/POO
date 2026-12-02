@@ -17,16 +17,18 @@ public class Vista_Usuarios {
     }//fin vista usuarios
 
     public void insertarUsuariosDefecto() {
-        contUsuarios.insertar(new Usuario(1, "Daniela", "Lopez", 300123456, "daniela.lopez@email.com", 1, "admin123", "Gerente General", 4500000, "Completo", "Almacén Central", "Admin1"));
-        contUsuarios.insertar(new Usuario(2, "Ema", "Girardo", 310987654, "ema.girardo@email.com", 2, "ema2026", "Operario", 1800000, "Mañana", "Almacén Norte", "Admin1"));
-        contUsuarios.insertar(new Usuario(3, "Carlos", "Pérez", 320111223, "carlos.perez@email.com", 2, "carlos123", "Operario", 1800000, "Tarde", "Almacén Pacífico", "Admin4"));
-        contUsuarios.insertar(new Usuario(4, "Ana", "Gómez", 315444556, "ana.gomez@email.com", 1, "ana321", "Supervisora", 2800000, "Mañana", "Almacén Caribe", "Admin6"));
-        contUsuarios.insertar(new Usuario(5, "Roberto", "Silva", 312333445, "roberto.silva@email.com", 2, "rober789", "Logística", 2000000, "Noche", "Almacén Sur", "Admin18"));
-        contUsuarios.insertar(new Usuario(6, "Laura", "Restrepo", 318555667, "laura.restrepo@email.com", 1, "laura456", "Supervisora", 2800000, "Tarde", "Almacén Oriente", "Admin11"));
-        contUsuarios.insertar(new Usuario(7, "Diego", "Morales", 319777889, "diego.morales@email.com", 2, "diego999", "Operario", 1800000, "Mañana", "Almacén Andino", "Admin1"));
-        contUsuarios.insertar(new Usuario(8, "Sofía", "Vargas", 311222334, "sofia.vargas@email.com", 2, "sofia111", "Operario", 1800000, "Tarde", "Almacén Eje Cafetero", "Admin9"));
-        contUsuarios.insertar(new Usuario(9, "Andrés", "Castro", 313444888, "andres.castro@email.com", 2, "andres555", "Inventarios", 2100000, "Mañana", "Almacén Santander", "Admin1"));
-        contUsuarios.insertar(new Usuario(10, "Valentina", "Torres", 314666999, "valentina.torres@email.com", 1, "valen777", "Gerente Zonal", 3500000, "Completo", "Almacén Costa", "Admin1"));
+        //========
+        contUsuarios.insertar(new Usuario(1, "Daniela", "Lopez", 300123456, "daniela.lopez@gmail.com", 1, "Admin123*", "Administrador", 4500000, "Completo", "Almacén Central", "Admin1"));
+        contUsuarios.insertar(new Usuario(2, "Ema", "Girardo", 310987654, "ema.girardo@gmail.com", 2, "Ema2026*", "Operario", 1800000, "Mañana", "Almacén Norte", "Admin1"));
+        contUsuarios.insertar(new Usuario(3, "Carlos", "Pérez", 320111223, "carlos.perez@gmail.com", 2, "Carlos123*", "Operario", 1800000, "Tarde", "Almacén Pacífico", "Admin4"));
+        contUsuarios.insertar(new Usuario(4, "Ana", "Gómez", 315444556, "ana.gomez@gmail.com", 1, "Ana3210*", "Supervisora", 2800000, "Mañana", "Almacén Caribe", "Admin6"));
+        contUsuarios.insertar(new Usuario(5, "Roberto", "Silva", 312333445, "roberto.silva@gmail.com", 2, "Rober789*", "Logística", 2000000, "Noche", "Almacén Sur", "Admin18"));
+        contUsuarios.insertar(new Usuario(6, "Laura", "Restrepo", 318555667, "laura.restrepo@gmail.com", 1, "Laura456*", "Supervisora", 2800000, "Tarde", "Almacén Oriente", "Admin11"));
+        contUsuarios.insertar(new Usuario(7, "Diego", "Morales", 319777889, "diego.morales@gmail.com", 2, "Diego999*", "Operario", 1800000, "Mañana", "Almacén Andino", "Admin1"));
+        contUsuarios.insertar(new Usuario(8, "Sofía", "Vargas", 311222334, "sofia.vargas@gmail.com", 2, "Sofia111*", "Operario", 1800000, "Tarde", "Almacén Eje Cafetero", "Admin9"));
+        contUsuarios.insertar(new Usuario(9, "Andrés", "Castro", 313444888, "andres.castro@gmail.com", 2, "Andres555*", "Inventarios", 2100000, "Mañana", "Almacén Santander", "Admin1"));
+        contUsuarios.insertar(new Usuario(10, "Valentina", "Torres", 314666999, "valentina.torres@gmail.com", 1, "Valen777*", "Gerente Zonal", 3500000, "Completo", "Almacén Costa", "Admin1"));
+        //========
     }//fin datos por defecto
 
     public void consultarUnUsuario() {
